@@ -70,7 +70,7 @@ export default function DropZone({ onFilesSelected, isAnalyzing }) {
                         <>
                             <div className="relative">
                                 <Upload className="w-16 h-16 mx-auto text-primary-400 mb-4" />
-                                <FolderOpen className="w-10 h-10 absolute top-0 right-1/3 text-accent-400 animate-pulse-slow" />
+                                {/* <FolderOpen className="w-10 h-10 absolute top-0 right-1/3 text-accent-400 animate-pulse-slow" /> */}
                             </div>
 
                             <div className="space-y-2">
@@ -107,7 +107,7 @@ export default function DropZone({ onFilesSelected, isAnalyzing }) {
                             </button>
 
                             <p className="text-sm text-slate-400">
-                                🔒 Analyse 100% locale • 100% local analysis
+                                Analyse 100% locale • 100% local analysis
                             </p>
                         </>
                     )}
