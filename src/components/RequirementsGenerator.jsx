@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Upload, FolderOpen, Loader2, Copy, Download, CheckCircle } from 'lucide-react';
+import { Upload, FolderOpen, Loader2, Copy, Download, CheckCircle, RefreshCw } from 'lucide-react';
 import { analyzePythonFiles, generateRequirementsTxt } from '../utils/pythonAnalyzer';
 
 /**
@@ -240,7 +240,7 @@ function RequirementsGenerator() {
                                     </button>
                                 </div>
                             </div>
-                            <div className="code-block">
+                            <div className="code-block max-h-96 overflow-y-auto">
                                 <pre className="text-sm">
                                     <code>{requirementsContent}</code>
                                 </pre>
@@ -262,16 +262,15 @@ function RequirementsGenerator() {
                         )}
 
                         {/* Reset Button */}
-                        <button
-                            onClick={handleReset}
-                            className="
-                w-full px-6 py-3 rounded-lg font-semibold
-                bg-slate-700 hover:bg-slate-600
-                text-white transition-all duration-200
-              "
-                        >
-                            ← Analyser un autre projet / Analyze Another Project
-                        </button>
+                        <div className="mt-4 flex justify-center">
+                            <button
+                                onClick={handleReset}
+                                className="px-6 py-2 rounded-lg border border-slate-500 hover:border-slate-400 text-slate-300 hover:text-white font-medium transition-all duration-300 flex items-center gap-2"
+                            >
+                                <RefreshCw className="w-4 h-4" />
+                                Nouveau projet / New Project
+                            </button>
+                        </div>
                     </div>
                 </div>
             )}
