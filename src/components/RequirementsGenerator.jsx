@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { Upload, FolderOpen, Loader2, Copy, Download, CheckCircle, RefreshCw } from 'lucide-react';
 import { analyzePythonFiles, generateRequirementsTxt } from '../utils/pythonAnalyzer';
+import { useLanguage } from '../context/LanguageContext';
+import { getTranslations } from '../utils/translations';
 
 /**
  * Requirements.txt Generator Component
@@ -12,6 +14,8 @@ function RequirementsGenerator() {
     const [analysis, setAnalysis] = useState(null);
     const [requirementsContent, setRequirementsContent] = useState('');
     const [copied, setCopied] = useState(false);
+    const { language } = useLanguage();
+    const t = getTranslations(language);
 
     const handleDragOver = (e) => {
         e.preventDefault();
@@ -33,7 +37,10 @@ function RequirementsGenerator() {
             if (item.kind === 'file') {
                 const entry = item.webkitGetAsEntry();
                 if (entry && entry.isDirectory) {
-                    alert('Veuillez utiliser le bouton de sélection pour choisir un dossier / Please use the selection button to choose a folder');
+                    const message = language === 'fr'
+                        ? 'Veuillez utiliser le bouton de sélection pour choisir un dossier'
+                        : 'Please use the selection button to choose a folder';
+                    alert(message);
                 }
             }
         }
@@ -125,10 +132,10 @@ function RequirementsGenerator() {
                                 <>
                                     <Loader2 className="w-16 h-16 mx-auto text-primary-400 animate-spin" />
                                     <h3 className="text-xl font-semibold text-white">
-                                        Analyse en cours...
+                                        {t.requirements.analyzing.title}
                                     </h3>
                                     <p className="text-slate-300">
-                                        Analyzing Python files / Analyse des fichiers Python
+                                        {t.requirements.analyzing.subtitle}
                                     </p>
                                 </>
                             ) : (
@@ -140,10 +147,10 @@ function RequirementsGenerator() {
 
                                     <div className="space-y-2">
                                         <h3 className="text-xl font-semibold text-white">
-                                            Déposez votre dossier ici
+                                            {t.requirements.dropzone.title}
                                         </h3>
                                         <p className="text-slate-300">
-                                            Drop your folder here or click to select
+                                            {t.requirements.dropzone.subtitle}
                                         </p>
                                     </div>
 
@@ -168,11 +175,11 @@ function RequirementsGenerator() {
                       transform hover:scale-105
                     "
                                     >
-                                        Sélectionner un dossier / Select Folder
+                                        {t.requirements.dropzone.selectButton}
                                     </button>
 
                                     <p className="text-sm text-slate-400">
-                                        Analyse 100% locale • 100% local analysis
+                                        {t.common.localAnalysis}
                                     </p>
                                 </>
                             )}
@@ -185,15 +192,15 @@ function RequirementsGenerator() {
                         {/* Analysis Summary */}
                         <div className="mb-6">
                             <h3 className="text-2xl font-bold gradient-text mb-4">
-                                📦 Requirements Analysis
+                                📦 {t.requirements.analysis.title}
                             </h3>
                             <div className="grid grid-cols-2 gap-4 mb-4">
                                 <div className="bg-slate-800/50 rounded-lg p-4">
-                                    <p className="text-slate-400 text-sm">Python Files</p>
+                                    <p className="text-slate-400 text-sm">{t.requirements.analysis.pythonFiles}</p>
                                     <p className="text-2xl font-bold text-white">{analysis.processedFiles}/{analysis.totalFiles}</p>
                                 </div>
                                 <div className="bg-slate-800/50 rounded-lg p-4">
-                                    <p className="text-slate-400 text-sm">External Packages</p>
+                                    <p className="text-slate-400 text-sm">{t.requirements.analysis.externalPackages}</p>
                                     <p className="text-2xl font-bold text-primary-400">{analysis.externalPackages.length}</p>
                                 </div>
                             </div>
@@ -216,12 +223,12 @@ function RequirementsGenerator() {
                                         {copied ? (
                                             <>
                                                 <CheckCircle className="w-4 h-4" />
-                                                Copié!
+                                                {t.common.copied}
                                             </>
                                         ) : (
                                             <>
                                                 <Copy className="w-4 h-4" />
-                                                Copier
+                                                {t.common.copy}
                                             </>
                                         )}
                                     </button>
@@ -250,7 +257,7 @@ function RequirementsGenerator() {
                         {/* Errors */}
                         {analysis.errors && analysis.errors.length > 0 && (
                             <div className="mb-6 bg-red-950/30 border border-red-500/30 rounded-lg p-4">
-                                <h4 className="text-red-400 font-semibold mb-2">⚠️ Errors</h4>
+                                <h4 className="text-red-400 font-semibold mb-2">⚠️ {t.requirements.analysis.errors}</h4>
                                 <ul className="text-sm text-red-300 space-y-1">
                                     {analysis.errors.map((error, idx) => (
                                         <li key={idx}>
@@ -268,7 +275,7 @@ function RequirementsGenerator() {
                                 className="px-6 py-2 rounded-lg border border-slate-500 hover:border-slate-400 text-slate-300 hover:text-white font-medium transition-all duration-300 flex items-center gap-2"
                             >
                                 <RefreshCw className="w-4 h-4" />
-                                Nouveau projet / New Project
+                                {t.common.newProject}
                             </button>
                         </div>
                     </div>

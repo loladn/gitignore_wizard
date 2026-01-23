@@ -1,8 +1,12 @@
 import { useState } from 'react';
 import { Upload, FolderOpen, Loader2 } from 'lucide-react';
+import { useLanguage } from '../context/LanguageContext';
+import { getTranslations } from '../utils/translations';
 
 export default function DropZone({ onFilesSelected, isAnalyzing }) {
     const [isDragging, setIsDragging] = useState(false);
+    const { language } = useLanguage();
+    const t = getTranslations(language);
 
     const handleDragOver = (e) => {
         e.preventDefault();
@@ -26,7 +30,10 @@ export default function DropZone({ onFilesSelected, isAnalyzing }) {
                 const entry = item.webkitGetAsEntry();
                 if (entry && entry.isDirectory) {
                     // For drag and drop, we need to use DataTransferItemList
-                    alert('Veuillez utiliser le bouton de sélection pour choisir un dossier / Please use the selection button to choose a folder');
+                    const message = language === 'fr'
+                        ? 'Veuillez utiliser le bouton de sélection pour choisir un dossier'
+                        : 'Please use the selection button to choose a folder';
+                    alert(message);
                 }
             }
         }
@@ -60,25 +67,24 @@ export default function DropZone({ onFilesSelected, isAnalyzing }) {
                         <>
                             <Loader2 className="w-16 h-16 mx-auto text-primary-400 animate-spin" />
                             <h3 className="text-xl font-semibold text-white">
-                                Analyse en cours...
+                                {t.gitignore.analyzing.title}
                             </h3>
                             <p className="text-slate-300">
-                                Analyzing your project / Analyse de votre projet
+                                {t.gitignore.analyzing.subtitle}
                             </p>
                         </>
                     ) : (
                         <>
                             <div className="relative">
                                 <Upload className="w-16 h-16 mx-auto text-primary-400 mb-4" />
-                                {/* <FolderOpen className="w-10 h-10 absolute top-0 right-1/3 text-accent-400 animate-pulse-slow" /> */}
                             </div>
 
                             <div className="space-y-2">
                                 <h3 className="text-xl font-semibold text-white">
-                                    Déposez votre dossier ici
+                                    {t.gitignore.dropzone.title}
                                 </h3>
                                 <p className="text-slate-300">
-                                    Drop your folder here or click to select
+                                    {t.gitignore.dropzone.subtitle}
                                 </p>
                             </div>
 
@@ -103,11 +109,11 @@ export default function DropZone({ onFilesSelected, isAnalyzing }) {
                   transform hover:scale-105
                 "
                             >
-                                Sélectionner un dossier / Select Folder
+                                {t.gitignore.dropzone.selectButton}
                             </button>
 
                             <p className="text-sm text-slate-400">
-                                Analyse 100% locale • 100% local analysis
+                                {t.common.localAnalysis}
                             </p>
                         </>
                     )}
