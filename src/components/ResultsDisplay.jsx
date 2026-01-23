@@ -2,9 +2,13 @@ import { useState } from 'react';
 import { Copy, Download, CheckCircle, RefreshCw, Code2 } from 'lucide-react';
 import Prism from 'prismjs';
 import 'prismjs/themes/prism-tomorrow.css';
+import { useLanguage } from '../context/LanguageContext';
+import { getTranslations } from '../utils/translations';
 
 export default function ResultsDisplay({ analysis, gitignoreContent, onReset }) {
     const [copied, setCopied] = useState(false);
+    const { language } = useLanguage();
+    const t = getTranslations(language);
 
     const handleCopy = async () => {
         try {
@@ -35,7 +39,7 @@ export default function ResultsDisplay({ analysis, gitignoreContent, onReset }) 
                 <div className="flex items-center gap-2 mb-4">
                     <Code2 className="w-6 h-6 text-primary-400" />
                     <h3 className="text-xl font-bold text-white">
-                        Technologies détectées / Detected Technologies
+                        {t.results.detectedTechnologies}
                     </h3>
                 </div>
 
@@ -52,8 +56,8 @@ export default function ResultsDisplay({ analysis, gitignoreContent, onReset }) 
                 </div>
 
                 <div className="text-sm text-slate-300 space-y-1">
-                    <p>Total de fichiers / Total files: <span className="font-bold text-primary-300">{analysis.totalFiles}</span></p>
-                    <p>Extensions: <span className="font-mono text-accent-300">{analysis.extensions.slice(0, 10).join(', ')}{analysis.extensions.length > 10 ? '...' : ''}</span></p>
+                    <p>{t.results.totalFiles}: <span className="font-bold text-primary-300">{analysis.totalFiles}</span></p>
+                    <p>{t.results.extensions}: <span className="font-mono text-accent-300">{analysis.extensions.slice(0, 10).join(', ')}{analysis.extensions.length > 10 ? '...' : ''}</span></p>
                 </div>
             </div>
 
@@ -62,7 +66,7 @@ export default function ResultsDisplay({ analysis, gitignoreContent, onReset }) 
                 <div className="flex items-center justify-between mb-4">
                     <h3 className="text-xl font-bold text-white flex items-center gap-2">
                         <CheckCircle className="w-6 h-6 text-green-400" />
-                        Fichier .gitignore généré / Generated .gitignore
+                        {t.results.generatedFile}
                     </h3>
                     <div className="flex gap-2">
                         <button
@@ -72,12 +76,12 @@ export default function ResultsDisplay({ analysis, gitignoreContent, onReset }) 
                             {copied ? (
                                 <>
                                     <CheckCircle className="w-4 h-4" />
-                                    Copié! / Copied!
+                                    {t.common.copied}
                                 </>
                             ) : (
                                 <>
                                     <Copy className="w-4 h-4" />
-                                    Copier / Copy
+                                    {t.common.copy}
                                 </>
                             )}
                         </button>
@@ -86,7 +90,7 @@ export default function ResultsDisplay({ analysis, gitignoreContent, onReset }) 
                             className="px-4 py-2 rounded-lg bg-accent-600 hover:bg-accent-500 text-white font-medium transition-all duration-300 flex items-center gap-2 shadow-lg hover:shadow-accent-500/50"
                         >
                             <Download className="w-4 h-4" />
-                            Télécharger / Download
+                            {t.common.download}
                         </button>
                     </div>
                 </div>
@@ -105,7 +109,7 @@ export default function ResultsDisplay({ analysis, gitignoreContent, onReset }) 
                         className="px-6 py-2 rounded-lg border border-slate-500 hover:border-slate-400 text-slate-300 hover:text-white font-medium transition-all duration-300 flex items-center gap-2"
                     >
                         <RefreshCw className="w-4 h-4" />
-                        Nouveau projet / New Project
+                        {t.common.newProject}
                     </button>
                 </div>
             </div>
