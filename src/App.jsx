@@ -1,63 +1,63 @@
 import { useState } from 'react';
 import './App.css';
 import Header from './components/Header';
-import DropZone from './components/DropZone';
-import ResultsDisplay from './components/ResultsDisplay';
-import { analyzeFiles } from './utils/fileAnalyzer';
-import { generateGitignore } from './utils/gitignoreTemplates';
+import GitIgnoreWizard from './components/GitIgnoreWizard';
+import RequirementsGenerator from './components/RequirementsGenerator';
 
 function App() {
-  const [isAnalyzing, setIsAnalyzing] = useState(false);
-  const [analysis, setAnalysis] = useState(null);
-  const [gitignoreContent, setGitignoreContent] = useState('');
+  const [activeTab, setActiveTab] = useState('gitignore');
 
-  const handleFilesSelected = async (files) => {
-    setIsAnalyzing(true);
-
-    // Simulate some processing time for better UX
-    await new Promise(resolve => setTimeout(resolve, 800));
-
-    // Analyze files
-    const results = analyzeFiles(files);
-    setAnalysis(results);
-
-    // Generate .gitignore
-    const content = generateGitignore(results.detected);
-    setGitignoreContent(content);
-
-    setIsAnalyzing(false);
-  };
-
-  const handleReset = () => {
-    setAnalysis(null);
-    setGitignoreContent('');
-  };
+  const tabs = [
+    { id: 'gitignore', label: 'GitIgnore generator', icon: '📄' },
+    { id: 'requirements', label: 'Requirements generator', icon: '🐍' },
+  ];
 
   return (
     <div className="min-h-screen flex flex-col">
       <Header />
 
-      <main className="flex-1 pb-12">
-        {!analysis ? (
-          <DropZone
-            onFilesSelected={handleFilesSelected}
-            isAnalyzing={isAnalyzing}
-          />
-        ) : (
-          <ResultsDisplay
-            analysis={analysis}
-            gitignoreContent={gitignoreContent}
-            onReset={handleReset}
-          />
-        )}
+      {/* Tab Navigation */}
+      <div className="border-b border-slate-700/50 bg-slate-900/30 backdrop-blur-sm sticky top-0 z-10">
+        <div className="max-w-6xl mx-auto px-4">
+          <div className="flex gap-1">
+            {tabs.map((tab) => (
+              <button
+                key={tab.id}
+                onClick={() => setActiveTab(tab.id)}
+                className={`
+                  px-6 py-4 font-semibold text-sm transition-all duration-300
+                  relative group
+                  ${activeTab === tab.id
+                    ? 'text-white'
+                    : 'text-slate-400 hover:text-white'
+                  }
+                `}
+              >
+                <span className="flex items-center gap-2">
+                  <span>{tab.icon}</span>
+                  <span>{tab.label}</span>
+                </span>
+                {activeTab === tab.id && (
+                  <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-gradient-to-r from-primary-500 to-accent-500 animate-slide-in" />
+                )}
+              </button>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* Tab Content */}
+      <main className="flex-1 pb-12 pt-8">
+        {activeTab === 'gitignore' && <GitIgnoreWizard />}
+        {activeTab === 'requirements' && <RequirementsGenerator />}
       </main>
 
       <footer className="text-center py-6 text-slate-400 text-sm">
         <p>
-          Made with 💜 by GitIgnore Wizard • Open Source
+          Vibecoded with 💜 by Lola
         </p>
         <p className="mt-1">
-          #react #tooling #git #developer-experience
+          #react #tooling #git #python #developer-experience
         </p>
       </footer>
     </div>
@@ -65,3 +65,4 @@ function App() {
 }
 
 export default App;
+

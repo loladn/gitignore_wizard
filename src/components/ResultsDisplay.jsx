@@ -52,8 +52,8 @@ export default function ResultsDisplay({ analysis, gitignoreContent, onReset }) 
                 </div>
 
                 <div className="text-sm text-slate-300 space-y-1">
-                    <p>📁 Total de fichiers / Total files: <span className="font-bold text-primary-300">{analysis.totalFiles}</span></p>
-                    <p>🔧 Extensions: <span className="font-mono text-accent-300">{analysis.extensions.slice(0, 10).join(', ')}{analysis.extensions.length > 10 ? '...' : ''}</span></p>
+                    <p>Total de fichiers / Total files: <span className="font-bold text-primary-300">{analysis.totalFiles}</span></p>
+                    <p>Extensions: <span className="font-mono text-accent-300">{analysis.extensions.slice(0, 10).join(', ')}{analysis.extensions.length > 10 ? '...' : ''}</span></p>
                 </div>
             </div>
 
