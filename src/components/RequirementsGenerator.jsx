@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Upload, FileCode, Loader2, Copy, Download, CheckCircle } from 'lucide-react';
+import { Upload, FolderOpen, Loader2, Copy, Download, CheckCircle } from 'lucide-react';
 import { analyzePythonFiles, generateRequirementsTxt } from '../utils/pythonAnalyzer';
 
 /**
@@ -135,15 +135,15 @@ function RequirementsGenerator() {
                                 <>
                                     <div className="relative">
                                         <Upload className="w-16 h-16 mx-auto text-primary-400 mb-4" />
-                                        <FileCode className="w-10 h-10 absolute top-0 right-1/3 text-accent-400 animate-pulse-slow" />
+                                        {/* <FolderOpen className="w-10 h-10 absolute top-0 right-1/3 text-accent-400 animate-pulse-slow" /> */}
                                     </div>
 
                                     <div className="space-y-2">
                                         <h3 className="text-xl font-semibold text-white">
-                                            Déposez votre projet Python
+                                            Déposez votre dossier ici
                                         </h3>
                                         <p className="text-slate-300">
-                                            Drop your Python project or click to select
+                                            Drop your folder here or click to select
                                         </p>
                                     </div>
 
@@ -168,11 +168,11 @@ function RequirementsGenerator() {
                       transform hover:scale-105
                     "
                                     >
-                                        Sélectionner un projet / Select Project
+                                        Sélectionner un dossier / Select Folder
                                     </button>
 
                                     <p className="text-sm text-slate-400">
-                                        🔒 Analyse 100% locale • 100% local analysis
+                                        Analyse 100% locale • 100% local analysis
                                     </p>
                                 </>
                             )}
